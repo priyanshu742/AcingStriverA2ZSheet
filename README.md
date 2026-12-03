@@ -13,7 +13,7 @@ Solution Format
 
 Each solution includes:
 
-Clean and readable C++ code
+Clean and readable java code
 Problem-solving approach
 Time Complexity
 Space Complexity
