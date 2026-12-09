@@ -41,11 +41,11 @@ class Solution1
 {
     public ListNode deleteNodeWithValueX(ListNode head, int X) 
     {
-        if(head==null)
+        if(head==null)  // if the LL is empty
         {
             return head;
         }
-        if(head.data==X)
+        if(head.data==X)  // if head contains the value X
         {
             head=head.next;
             return head;
@@ -53,7 +53,7 @@ class Solution1
         ListNode temp=head;
         while(temp.next!=null)
         {
-            if(temp.next.data==X)
+            if(temp.next.data==X) // reaching a node before the node with value X
             {
                 temp.next=temp.next.next;
                 break;

@@ -24,16 +24,28 @@ Constraints:
 EASY
 */
 
-/*
-Definition of singly linked list:
-class ListNode{
-    public int data;
-    public ListNode next;
-    ListNode() { data = 0; next = null; }
-    ListNode(int x) { data = x; next = null; }
-    ListNode(int x, ListNode next) { data = x; this.next = next; }
+
+// Defination of linked list
+class ListNode {
+    int data;
+    ListNode next;
+
+    ListNode() {
+        this.data = 0;
+        this.next = null;
+    }
+
+    ListNode(int x) {
+        this.data = x;
+        this.next = null;
+    }
+
+    ListNode(int x, ListNode next) {
+        this.data = x;
+        this.next = next;
+    }
 }
-*/
+
 
 class Solution1 
 {
