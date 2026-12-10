@@ -63,6 +63,18 @@ class Solution2
     {
         ListNode back=node.prev; // node before the given node
         ListNode front=node.next; /// node after the given node
+        if(front==null && back==null) // if the DLL only has one element (not applicable)
+        {
+            return ;
+        }
+        if(back==null)  // if the node is the head (not applicable)
+        {
+            ListNode oldHead=node; // storing the head  (not necessary)
+            node=node.next; // moving the head forward
+            node.prev=null; // making the new head's previous poiner as null
+            oldHead.next=null; // fixing the old head (not necessary)
+            return ;
+        }
         if(front==null) // if the node is the tail
         {
             back.next=null; // second last element points to null now
