@@ -1,4 +1,5 @@
-import java.util.ArrayList;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 /* 
 
@@ -31,8 +32,8 @@ It is guaranteed that the list represents a number that does not have leading ze
 EASY
 */
 
-/*
-Definition of singly linked list:
+
+// Definition of singly linked list:
 class ListNode{
     public int data;
     public ListNode next;
@@ -40,61 +41,57 @@ class ListNode{
     ListNode(int x) { data = x; next = null; }
     ListNode(int x, ListNode next) { data = x; this.next = next; }
 }
-*/
 
-class Solution1
+
+class Solution 
 {
     // brute
     // fails for number with 19 digits or more
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) 
     {
-        ArrayList<Integer> list1=new ArrayList<>(); // holds the first number in reverse order
+        Deque<Integer> stack1=new ArrayDeque<>(); // holds the first number in reverse order
         ListNode temp1=l1; // pointer at LL1
         while(temp1!=null) // extracting the digit
         {
-            list1.add(temp1.data);
+            stack1.push(temp1.data);
             temp1=temp1.next;
         }
         long n1=0; // first number
-        for(int i=list1.size()-1;i>=0;i--) // extracting the digit in correct order
+        while(!stack1.isEmpty()) // extracting the digit in correct order
         {
-            n1=n1*10+list1.get(i);
+            n1=n1*10+stack1.pop();
         }
-        ArrayList<Integer> list2=new ArrayList<>();  // holds the second number in reverse order
+        Deque<Integer> stack2=new ArrayDeque<>();  // holds the second number in reverse order
         ListNode temp2=l2; // pointer at LL2
         while(temp2!=null)  // extracting the digit
         {
-            list2.add(temp2.data);
+            stack2.push(temp2.data);
             temp2=temp2.next;
         }
         long n2=0; // second number
-        for(int i=list2.size()-1;i>=0;i--)  // extracting the digit in correct order
+        while(!stack2.isEmpty())  // extracting the digit in correct order
         {
-            n2=n2*10+list2.get(i);
+            n2=n2*10+stack2.pop();
         }
-        long result=n1+n2;  // holds the addition result in correct order
-        if(result==0) // handles 0
+        long res=n1+n2;  // holds the addition result in correct order
+        if(res==0) // handles 0
         {
             return new ListNode(0);
         }
-        ArrayList<Integer> ans=new ArrayList<>();  // holds the addition result in correct order
-        while(result!=0) // extracting the digit in correct order
+        ListNode dummyHead=new ListNode(-1);
+        ListNode tail=dummyHead;
+        while(res!=0) // extracting the digit in correct order
         {
-            long digit=result%10;
-            ans.add((int)digit);
-            result=result/10;
+            long digit=res%10;
+            ListNode newNode=new ListNode((int)digit);
+            tail.next=newNode;
+            tail=tail.next;
+            res=res/10;
         }
-        ListNode prev=null; // to hold the previous node
-        ListNode node=null; // newNode creation
-        for(int i=ans.size()-1;i>=0;i--)  // connecting the digits in reverse order
-        {
-            node=new ListNode(ans.get(i),prev);
-            prev=node; 
-        }
-        return node;
+        return dummyHead.next;
     }
 }
-
+ 
 class Solution2
 {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) 
