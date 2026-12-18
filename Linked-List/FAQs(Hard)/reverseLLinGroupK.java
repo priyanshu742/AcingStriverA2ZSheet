@@ -77,7 +77,7 @@ class Solution
         }
         return head;
     }
-    public void reverseLL(ListNode head) // reverses the LL in k groups
+    public void reverseLL(ListNode head) // reverses the LL 
     {
         ListNode current=head;
         ListNode back=null;
