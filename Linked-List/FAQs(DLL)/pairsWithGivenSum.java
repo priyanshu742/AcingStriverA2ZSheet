@@ -36,7 +36,7 @@ The linked list contains distinct values
 EASY
 */
 
-/*
+
 class ListNode {
     int val;
     ListNode next;
@@ -48,7 +48,7 @@ class ListNode {
         this.prev = null;
     }
 }
-*/
+
 
 class Solution1
 {

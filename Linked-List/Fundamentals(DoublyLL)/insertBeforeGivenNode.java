@@ -25,17 +25,32 @@ It is guaranteed the given node will be a part of a doubly linked list and will 
 EASY
 */
 
-/*
-// Definition for a Node.
-class ListNode {
+
+// Definition for a Node. (self created functions)
+class ListNode 
+{
     public int data;
     public ListNode prev;
     public ListNode next;
-    public ListNode();
-    public ListNode(int data);
-    public ListNode(int data, ListNode prev, ListNode next);
+    public ListNode() 
+    {
+        data = 0;
+        prev = null;
+        next = null;
+    }
+    public ListNode(int data) 
+    {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+    public ListNode(int data, ListNode prev, ListNode next) 
+    {
+        this.data = data;
+        this.prev = prev;
+        this.next = next;
+    }
 };
-*/
 
 class Solution1 
 {
