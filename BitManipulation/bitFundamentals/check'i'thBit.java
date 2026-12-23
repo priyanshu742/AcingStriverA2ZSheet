@@ -73,7 +73,7 @@ class Solution2
         // optimal 
         // using leftShift Operator
         // leftShifts 1 (i times) and ands with n
-        if(n & (1<<i)!=0)  // if the 'i'th bit is 1
+        if((n & (1<<i))!=0)  // if the 'i'th bit is 1
         {
             return true; 
         }
@@ -88,7 +88,7 @@ class Solution3
         // optimal 
         // using rightShift Operator
         // pushes the 'i'th bit to LSB and & with 1
-        if(1 & (n>>i)==1) // if the 'i'th bit is 1
+        if((1 & (n>>i))==1) // if the 'i'th bit is 1
         {
             return true;
         }
