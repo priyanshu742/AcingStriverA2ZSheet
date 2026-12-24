@@ -40,9 +40,9 @@ class Solution1
     public String decimalToBinary(int n) // converts decimal to binary
     {
         StringBuilder res= new StringBuilder();  // stores the binary representation
-        while(n>0)
+        while(n!=0)
         {
-            if(n%2==1) // if the remainder is 1
+            if(n%2!=0) // if the remainder is 1
             {
                 res.append('1');
             }
@@ -51,6 +51,10 @@ class Solution1
                 res.append('0');
             }
             n=n/2; // dividing by 2
+        }
+        while(res.length()<31) // pad with leading zeroes upto 31 bits
+        {
+            res.append('0');
         }
         res.reverse(); // reversing the obtained string
         return res.toString(); // converting back to string
@@ -63,9 +67,9 @@ class Solution2
     {
         // better
         int count=0; // Counts the Number of Set Bits
-        while(n>0) 
+        while(n!=0) 
         {
-            if(n%2==1) // if the remainder is 1 then the bit will be 1
+            if(n%2!=0) // if the remainder is 1 then the bit will be 1
             {
                 count++;
             }
@@ -81,6 +85,7 @@ class Solution3
     {
         // optimal
         int count=0; // Counts the Number of Set Bits
+        // while(n>0) // works only for positive integers
         while(n!=0) // works until all the set bits are turned off
         {
             n=n&n-1; 
