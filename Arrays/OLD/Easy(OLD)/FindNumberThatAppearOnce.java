@@ -1,5 +1,3 @@
-
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,23 +23,98 @@ Constraints
 EASY
 */
 
-class Solution 
+class Solution1
 {
     public int singleNumber(int[] nums) 
     {
-        Map<Integer,Integer> dict=new HashMap<>();
-        for(int n : nums)
+        // brute
+        int n=nums.length;
+        for(int i=0;i<n;i++) // selects the number for check
         {
-            dict.put(n,dict.getOrDefault(n,0)+1);
-        }
-
-        for(int n : dict.keySet())
-        {
-            if(dict.get(n)==1)
+            int count=0; // frequency of selected number;
+            for(int j=0;j<n;j++) // traverses the entire array
             {
-                return n;
+                if(nums[i]==nums[j]) // if the element matches
+                {
+                    count++;
+                }
+            }
+            if(count==1) // if the frequency is 1 in the entire array
+            {
+                return nums[i];
             }
         }
         return 0;
+    }
+}
+
+class Solution2
+{
+    public int singleNumber(int[] nums) 
+    {
+        // better(A)
+        int n=nums.length;
+        Map<Integer,Integer> hash=new HashMap<>(); // stores the number and their frequency
+        for(int i=0;i<n;i++) // traverses the entire array
+        {
+            hash.put(nums[i],hash.getOrDefault(nums[i],0)+1); // storing the number and adding/upadating their frequency
+        }
+        for(int key : hash.keySet()) // traversing the keySet of hashMap
+        {
+            if(hash.get(key)==1) // if the element appears once in the entire array
+            {
+                return key;
+            }
+        }
+        return 0;
+    }
+}
+
+class Solution3
+{
+    public int singleNumber(int[] nums) 
+    {
+        // better(B)
+        int n=nums.length;
+        int maxi=nums[0]; // stores the largest element
+        int mini=nums[0];  // stores the smallest element
+        for(int i=0;i<n;i++) // traverses the entire array
+        {
+            if(maxi<nums[i]) // finding the largest element
+            {
+                maxi=nums[i];
+            }
+            if(mini>nums[i]) // finding the smallest element
+            {
+                mini=nums[i];
+            }
+        }
+        int hash[]=new int[maxi-mini+1]; // hashArray with range maxi to mini
+        for(int i=0;i<n;i++) // traverses the input array
+        {
+            hash[nums[i]-mini]++; // shifting each value by (-mini) so negative numbers map to index i>=0;
+        }
+        for(int i=0;i<n;i++) // traverses the input array
+        {
+            if(hash[nums[i]-mini]==1) // checks if shifted index has frequency 1
+            {
+               return nums[i];
+            }
+        }
+        return 0;
+    }
+}
+
+class Solution4
+{
+    public int singleNumber(int[] nums) 
+    {
+        // optimal
+        int xor=0; // stores the xor of elements (0^a=a)
+        for(int i=0;i<nums.length;i++) // traverses the entire array
+        {
+            xor=xor^nums[i]; // xor of every element (a^a=0)
+        }
+        return xor; // only single number will be left
     }
 }
