@@ -45,7 +45,7 @@ class Solution2
     {
         // brute
         int n=nums.length;
-        for(int i=0;i<n;i++) // selects the number for check
+        for(int i=0;i<n;i++) // selects the element to check one by one
         {
             int count=0; // frequency of selected number;
             for(int j=0;j<n;j++) // traverses the entire array
@@ -73,7 +73,7 @@ class Solution3
         Map<Integer,Integer> hash=new HashMap<>(); // stores the number and their frequency
         for(int i=0;i<n;i++) // traverses the entire array
         {
-            hash.put(nums[i],hash.getOrDefault(nums[i],0)+1); // storing the number and adding/upadating their frequency
+            hash.put(nums[i],hash.getOrDefault(nums[i],0)+1); // storing the number and adding/updating their frequency
         }
         for(int key : hash.keySet()) // traversing the keySet of hashMap
         {
